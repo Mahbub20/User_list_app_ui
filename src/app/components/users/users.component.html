@@ -1,0 +1,91 @@
+<div style="padding: 20px; max-width: 900px; margin: auto;">
+
+  <!-- HEADER -->
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>User List</h2>
+
+    <!-- FILTERS (RIGHT SIDE) -->
+    <div style="display: flex; gap: 10px; align-items: center;">
+
+      <input
+        type="text"
+        placeholder="Search name/email..."
+        [(ngModel)]="search"
+        style="padding: 6px;"
+      />
+
+      <select [(ngModel)]="isActive" style="padding: 6px;">
+        <option [ngValue]="null">All</option>
+        <option [ngValue]="true">Active</option>
+        <option [ngValue]="false">Inactive</option>
+      </select>
+
+      <button (click)="applyFilter()" style="padding: 6px 12px;">
+        Apply
+      </button>
+
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- LOADING -->
+  <div *ngIf="loading$ | async">Loading...</div>
+
+  <!-- TABLE -->
+  <table border="1" width="100%" cellpadding="8" cellspacing="0" style="border-collapse: collapse;">
+
+    <thead style="background: #f2f2f2;">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let user of users$ | async; let i = index">
+        <td>{{ (page - 1) * pageSize + i + 1 }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+
+        <td>
+          <span
+            [style.color]="user.isActive ? 'green' : 'red'"
+            style="font-weight: bold;"
+          >
+            {{ user.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <!-- PAGINATION -->
+  <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+
+    <div>
+      Showing page <b>{{ page }}</b>
+    </div>
+
+    <div style="display: flex; gap: 10px; align-items: center;">
+
+      <button (click)="prevPage()" [disabled]="page === 1">
+        Prev
+      </button>
+
+      <button (click)="nextPage()" [disabled]="page * pageSize >= totalRecords">
+        Next
+      </button>
+
+    </div>
+
+    <div>
+      Total Records: <b>{{ total$ | async }}</b>
+    </div>
+
+  </div>
+
+</div>
